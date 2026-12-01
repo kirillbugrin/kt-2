@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+body {
+  font-family: system-ui, Arial, sans-serif;
+  margin: 0;
+  padding: 0 16px 48px;
+  background: #f5f5f5;
+  color: #222;
+}
+.topbar { padding: 16px 0; }
+h1 { margin: 0 0 12px; font-size: 22px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.controls input[type="search"] { flex: 1 1 220px; }
+.controls input, .controls select, .controls button {
+  padding: 8px;
+  font-size: 14px;
+}
+.fav-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+
+.add-form-wrap {
+  background: #fff;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.add-form-wrap h2 { margin: 0 0 12px; font-size: 18px; }
+#add-form { display: grid; gap: 10px; max-width: 480px; }
+.field { display: grid; gap: 4px; }
+.field label { font-size: 13px; color: #555; }
+.field input, .field select, .field textarea {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+.field input.invalid, .field select.invalid, .field textarea.invalid {
+  border-color: #d33;
+}
+.error { color: #d33; font-size: 12px; min-height: 14px; }
+#add-submit { padding: 10px; font-size: 15px; cursor: pointer; }
+#add-submit:disabled { opacity: .6; cursor: not-allowed; }
+
+.status { padding: 12px; font-size: 15px; color: #555; }
+.error-box {
+  background: #fdecea;
+  border: 1px solid #f5c6c0;
+  color: #b3261e;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.error-box button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  border: 1px solid #e5e5e5;
+}
+.card:hover { border-color: #bbb; }
+.card img {
+  width: 100%;
+  height: 140px;
+  object-fit: contain;
+  background: #fafafa;
+}
+.card h3 { font-size: 15px; margin: 0; }
+.card .meta { font-size: 13px; color: #666; }
+.card .price { font-weight: 700; }
+.card .fav-btn {
+  margin-top: auto;
+  padding: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.card .fav-btn.active { background: #ffd54f; border-color: #f0b400; }
+
+.empty { padding: 24px; color: #666; font-size: 16px; text-align: center; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+}
+.modal-overlay[hidden] { display: none; }
+.modal {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  cursor: pointer;
+  line-height: 1;
+}
+#modal-content h2 { margin: 0 24px 12px 0; font-size: 20px; }
+#modal-content img { max-width: 100%; height: 180px; object-fit: contain; display: block; margin: 0 auto 12px; }
+#modal-content dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; font-size: 14px; }
+#modal-content dt { color: #666; }
+#modal-content dd { margin: 0; }

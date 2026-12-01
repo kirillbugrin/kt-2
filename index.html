@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Каталог товаров</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Каталог товаров</h1>
+
+    <form id="search-form" class="controls">
+      <input type="search" id="search-input" autocomplete="off">
+      <select id="category-select">
+        <option value="">Все</option>
+      </select>
+      <select id="sort-select">
+        <option value="">Без сортировки</option>
+        <option value="price-asc">Цена ↑</option>
+        <option value="price-desc">Цена ↓</option>
+        <option value="rating-asc">Рейтинг ↑</option>
+        <option value="rating-desc">Рейтинг ↓</option>
+      </select>
+      <label class="fav-toggle">
+        <input type="checkbox" id="fav-only"> Только избранное
+      </label>
+      <button type="button" id="reset-btn">Сбросить</button>
+    </form>
+  </header>
+
+  <main>
+    <section class="add-form-wrap">
+      <h2>Добавить товар</h2>
+      <form id="add-form" novalidate>
+        <div class="field">
+          <label for="add-title">Название</label>
+          <input type="text" id="add-title" name="title">
+          <small class="error" data-error-for="add-title"></small>
+        </div>
+        <div class="field">
+          <label for="add-price">Цена</label>
+          <input type="number" id="add-price" name="price" step="0.01">
+          <small class="error" data-error-for="add-price"></small>
+        </div>
+        <div class="field">
+          <label for="add-category">Категория</label>
+          <select id="add-category" name="category"></select>
+        </div>
+        <div class="field">
+          <label for="add-description">Описание</label>
+          <textarea id="add-description" name="description" rows="3"></textarea>
+          <small class="error" data-error-for="add-description"></small>
+        </div>
+        <button type="submit" id="add-submit">Добавить товар</button>
+      </form>
+    </section>
+
+    <div id="status" class="status" hidden></div>
+    <div id="error-box" class="error-box" hidden>
+      <p id="error-text"></p>
+      <button type="button" id="retry-btn">Повторить</button>
+    </div>
+
+    <div id="products" class="products"></div>
+
+    <div class="load-more-wrap">
+      <button type="button" id="load-more" hidden>Загрузить ещё</button>
+    </div>
+  </main>
+
+  <div id="modal-overlay" class="modal-overlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close" id="modal-close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
